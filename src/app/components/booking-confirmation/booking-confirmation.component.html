@@ -1,0 +1,15 @@
+<div *ngIf="!booking" class="alert alert-warning">Booking not found.</div>
+<div *ngIf="booking" class="card">
+  <div class="card-body">
+    <h4>Booking Confirmed</h4>
+    <p><strong>Ticket ID:</strong> {{booking.id}}</p>
+    <p><strong>Name:</strong> {{booking.name}}</p>
+    <p><strong>Email:</strong> {{booking.email}}</p>
+    <p><strong>Seats:</strong> {{booking.seats}}</p>
+    <p><strong>Event ID:</strong> {{booking.eventId}}</p>
+    <div *ngIf="booking.qrDataUrl">
+      <h6>QR Code:</h6>
+      <img [src]="booking.qrDataUrl" alt="QR Code" />
+    </div>
+  </div>
+</div>

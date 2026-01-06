@@ -1,0 +1,11 @@
+.navbar{
+    background-color: rgb(61, 91, 61);
+}
+.navbar-brand{
+    font-weight: bold;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    color: white;
+}
+.nav-link{
+    color: white;
+}

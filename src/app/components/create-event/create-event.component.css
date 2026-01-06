@@ -1,0 +1,5 @@
+.img-fluid { object-fit: cover; }
+.create_event{
+    background-color: rgb(61, 91, 61);
+    color: white;
+}

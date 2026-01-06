@@ -1,0 +1,47 @@
+<div *ngIf="!event" class="alert alert-warning">Event not found.</div>
+<div *ngIf="event" class="card">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4" *ngIf="event.image">
+                <img [src]="event.image" class="img-fluid" />
+            </div>
+            <div class="col-md-8">
+                <h3>{{event.title}}</h3>
+                <p>{{event.description}}</p>
+                <p><strong>Date:</strong> {{event.datetime | date:'fullDate'}} {{event.datetime | date:'shortTime'}}</p>
+                <p><strong>Venue:</strong> {{event.venue}}</p>
+                <p><strong>Price:</strong> ${{event.price}}</p>
+                <p><strong>Remaining seats:</strong> {{(event.totalSeats || 0) - (event.bookedSeats || 0)}}</p>
+            </div>
+        </div>
+
+        <hr />
+        <h5>Book Tickets</h5>
+        <div *ngIf="error" class="alert alert-danger">{{error}}</div>
+        <form #bookingForm="ngForm" (ngSubmit)="book()">
+            <div class="row">
+                <div class="col-md-4 mb-2">
+                    <input class="form-control" placeholder="Your name" [(ngModel)]="name" name="name" #nameRef="ngModel" required />
+                    <div *ngIf="nameRef.invalid && nameRef.touched" class="text-danger small">Name is required.</div>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <input class="form-control" placeholder="Email" [(ngModel)]="email" name="email" #emailRef="ngModel" required email />
+                    <div *ngIf="emailRef.invalid && emailRef.touched" class="text-danger small">
+                        <div *ngIf="emailRef.errors?.['required']">Email is required.</div>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-2">
+                    <input type="number" class="form-control" [(ngModel)]="seats" name="seats" #seatsRef="ngModel" required min="1" />
+                    <div *ngIf="seatsRef.invalid && seatsRef.touched" class="text-danger small">
+                        <div *ngIf="seatsRef.errors?.['required']">Seats is required.</div>
+                        <div *ngIf="seatsRef.errors?.['min']">Seats must be at least 1.</div>
+                    </div>
+                    <div *ngIf="seats > remainingSeats && seatsRef.touched" class="text-danger small">Not enough remaining seats.</div>
+                </div>
+                <div class="col-md-2 mb-2">
+                    <button class="btn bookticket w-100 btn-success" [disabled]="loading || bookingForm.invalid || seats <= 0 || seats > remainingSeats">Book Ticket</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

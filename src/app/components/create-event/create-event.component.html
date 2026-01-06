@@ -1,0 +1,43 @@
+<div class="card">
+    <div class="card-body">
+        <h4>Create Event</h4>
+        <form (ngSubmit)="submit()">
+            <div class="mb-2">
+                <input class="form-control" placeholder="Title" [(ngModel)]="title" name="title" #nameRef="ngModel"
+                    required />
+                <div *ngIf="nameRef.invalid && nameRef.touched" class="text-danger small">Title is required.</div>
+            </div>
+            <div class="mb-2">
+                <textarea class="form-control" placeholder="Description" [(ngModel)]="description"
+                    name="description"></textarea>
+            </div>
+            <div class="mb-2 row">
+                <div class="col-md-6 mb-2">
+                    <input class="form-control" type="datetime-local" [(ngModel)]="datetime" name="datetime"
+                        #datetimeRef="ngModel" required (change)="validateDate()">
+                    <div *ngIf="datetimeRef.invalid && datetimeRef.touched" class="text-danger small">Date and time is
+                        required.</div>
+                    <div *ngIf="dateerrormessage" class="text-danger small">{{dateerrormessage}}</div>
+
+                </div>
+
+                <div class="col-md-6 mb-2"><input class="form-control" placeholder="Venue" [(ngModel)]="venue"
+                        name="venue" #venueRef="ngModel" required>
+                    <div *ngIf="venueRef.invalid && venueRef.touched" class="text-danger small">Venue is required.</div>
+
+                </div>
+            </div>
+            <div class="mb-2 row">
+                <div class="col-md-4 mb-2"><input class="form-control" type="number" placeholder="Price"
+                        [(ngModel)]="price" name="price"></div>
+                <div class="col-md-4 mb-2"><input class="form-control" type="number" placeholder="Total Seats"
+                        [(ngModel)]="totalSeats" name="totalSeats"></div>
+                <div class="col-md-4 mb-2"><input class="form-control" type="file" (change)="onFileChange($event)">
+                </div>
+            </div>
+            <div *ngIf="imageData" class="mb-2"><img [src]="imageData" class="img-fluid" style="max-height:200px" />
+            </div>
+            <button class="btn create_event" [disabled]="disableSubmit">Create Event</button>
+        </form>
+    </div>
+</div>

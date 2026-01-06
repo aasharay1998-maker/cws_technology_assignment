@@ -1,0 +1,5 @@
+.img-fluid { max-height: 240px; object-fit: cover; }
+.bookticket{
+    background-color: rgb(61, 91, 61);
+    color: white;
+}
